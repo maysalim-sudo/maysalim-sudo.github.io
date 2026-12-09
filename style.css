@@ -12,3 +12,6 @@ ul.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer a { margin-right: 14px; }
 .small { color: var(--muted); font-size: .92rem; }
+.ytlink { display: inline-flex; align-items: center; gap: 6px; }
+svg.yt { width: 28px; height: 20px; }
+header .small { margin: 6px 0 0; }
