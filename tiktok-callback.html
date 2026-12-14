@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok sign-in · Sir Coo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #code { width: 100%; font-family: monospace; font-size: 14px; padding: 10px; box-sizing: border-box; }
+  button { margin-top: 10px; padding: 8px 16px; font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>TikTok sign-in</h1>
+<div id="ok" hidden>
+  <p>Sign-in approved. Copy this code into Sir Coo Publisher. It works once and expires in a few minutes.</p>
+  <textarea id="code" rows="4" readonly></textarea>
+  <button id="copy" type="button">Copy code</button>
+  <p class="small" id="copied" hidden>Copied.</p>
+</div>
+<div id="err" hidden>
+  <p>Sign-in was not completed.</p>
+  <p class="small" id="errmsg"></p>
+</div>
+<div id="none">
+  <p>This page receives the TikTok sign-in for Sir Coo Publisher. There is nothing to do here on its own.</p>
+</div>
+<footer>
+  <a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>
+</footer>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code'), error = q.get('error');
+  if (code) {
+    document.getElementById('none').hidden = true;
+    document.getElementById('ok').hidden = false;
+    var box = document.getElementById('code');
+    box.value = code;
+    document.getElementById('copy').onclick = function () {
+      box.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+        .catch(function () { document.execCommand('copy'); })
+        .then(function () { document.getElementById('copied').hidden = false; });
+    };
+    history.replaceState(null, '', location.pathname);
+  } else if (error) {
+    document.getElementById('none').hidden = true;
+    document.getElementById('err').hidden = false;
+    document.getElementById('errmsg').textContent = error + (q.get('error_description') ? ': ' + q.get('error_description') : '');
+  }
+</script>
+</body>
+</html>
